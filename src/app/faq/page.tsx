@@ -10,8 +10,14 @@ export const metadata: Metadata = {
   description: "Frequently asked questions about our home health care services, care plans, caregiver qualifications, and more.",
 };
 
+interface FaqItem {
+  q: string;
+  a: string;
+  link?: { href: string; label: string };
+}
+
 export default function HealthFAQPage() {
-  const faqs = [
+  const faqs: { category: string; questions: FaqItem[] }[] = [
     {
       category: "General Questions",
       questions: [
@@ -80,7 +86,8 @@ export default function HealthFAQPage() {
         },
         {
           q: "Do you accept insurance?",
-          a: "We work with various payment options. Please contact us to discuss your specific situation and insurance coverage. We can help you understand your options."
+          a: "We accept private pay and help families claim long-term care insurance. We can also guide veterans on VA benefits, and Virginia Medicaid waiver services are coming soon.",
+          link: { href: "/insurance", label: "See Insurance & Payment" }
         },
         {
           q: "Are there any long-term contracts?",
@@ -178,6 +185,15 @@ export default function HealthFAQPage() {
                       </CardHeader>
                       <CardContent>
                         <p className="text-muted-foreground">{faq.a}</p>
+                        {faq.link && (
+                          <Link
+                            href={faq.link.href}
+                            className="inline-flex items-center gap-1 mt-3 text-sm font-medium text-health hover:underline"
+                          >
+                            {faq.link.label}
+                            <ArrowRight className="w-4 h-4" />
+                          </Link>
+                        )}
                       </CardContent>
                     </Card>
                   ))}
