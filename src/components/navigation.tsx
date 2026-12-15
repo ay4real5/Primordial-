@@ -19,6 +19,7 @@ const navItems: NavItem[] = [
   { label: "Insurance", href: "/insurance" },
   { label: "FAQ", href: "/faq" },
   { label: "About", href: "/about" },
+  { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
 ];
 
