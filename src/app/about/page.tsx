@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { PageHero } from "@/components/page-hero";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Heart, Target, Eye, Compass, CheckCircle } from "lucide-react";
+import Link from "next/link";
+import { Heart, Target, Eye, Compass, CheckCircle, Quote, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About Us | Our Mission & Values",
@@ -12,37 +14,20 @@ export default function AboutPage() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <section className="relative min-h-[50vh] sm:min-h-[55vh] flex items-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1920&q=85"
-            alt="Diverse professional team in a collaborative meeting"
-            fill
-            className="object-cover object-center"
-            priority
-          />
-          <div className="absolute inset-0 bg-black/60" />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/70 to-primary/30" />
-        </div>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-2xl text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.8)]">
-            <h1 className="font-heading text-4xl sm:text-5xl font-bold mb-4">
-              About Primordial Health Services
-            </h1>
-            <p className="text-lg text-white/90 max-w-xl leading-relaxed">
-              A US-registered company committed to delivering compassionate, 
-              personalized home health care that helps your loved ones stay safe, 
-              comfortable, and independent at home.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="About us"
+        title="Care rooted in compassion"
+        description="We deliver personalized home care that helps your loved ones stay safe, comfortable and independent in the home they love."
+        image="/images/about-hero.jpg"
+        imageAlt="Caregiver sharing a happy moment with older adults"
+        imagePosition="60% 35%"
+      />
 
       {/* Mission & Vision */}
-      <section className="py-20 bg-background">
+      <section className="py-20 sm:py-24 bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12">
-            <Card>
+            <Card className="rounded-2xl">
               <CardHeader>
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                   <Target className="w-6 h-6 text-primary" />
@@ -58,10 +43,10 @@ export default function AboutPage() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="rounded-2xl">
               <CardHeader>
-                <div className="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center mb-4">
-                  <Eye className="w-6 h-6 text-secondary" />
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                  <Eye className="w-6 h-6 text-primary" />
                 </div>
                 <CardTitle className="font-heading text-2xl">Our Vision</CardTitle>
               </CardHeader>
@@ -77,8 +62,34 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Founder */}
+      <section className="pb-20 sm:pb-24 bg-background">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-[auto_1fr] gap-8 md:gap-12 items-center rounded-[2rem] bg-brand-deep p-8 sm:p-12 text-white">
+            <div className="flex h-24 w-24 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20">
+              <Quote className="h-10 w-10 text-secondary" />
+            </div>
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-secondary">A message from our founder</span>
+              <p className="mt-3 font-heading text-xl sm:text-2xl font-semibold leading-snug">
+                &ldquo;Care is more than a service. It is a responsibility, a commitment, and a promise to
+                make a difference—one person, one family, and one day at a time.&rdquo;
+              </p>
+              <p className="mt-4 text-white/75">Caleb O. Hart, Founder &amp; Chief Executive Officer</p>
+              <Link
+                href="/about/founder"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-primary hover:bg-health-light transition-colors"
+              >
+                Meet our founder
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Core Values */}
-      <section className="py-20 bg-gradient-hero">
+      <section className="py-20 sm:py-24 bg-gradient-hero">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="font-heading text-3xl sm:text-4xl font-bold text-primary mb-4">
@@ -93,7 +104,7 @@ export default function AboutPage() {
             {[
               { icon: Target, title: "Excellence", color: "bg-primary/10 text-primary", border: "border-l-primary", description: "We pursue the highest standards in every service we deliver and every family we serve." },
               { icon: Heart, title: "Compassion", color: "bg-health/10 text-health", border: "border-l-health", description: "We approach every interaction with empathy and understanding, recognizing the human impact of our work." },
-              { icon: Compass, title: "Integrity", color: "bg-secondary/10 text-secondary", border: "border-l-secondary", description: "We operate with transparency, honesty, and unwavering ethical standards in all our business practices." },
+              { icon: Compass, title: "Integrity", color: "bg-primary/10 text-primary", border: "border-l-primary", description: "We operate with transparency, honesty, and unwavering ethical standards in all our business practices." },
               { icon: CheckCircle, title: "Reliability", color: "bg-health/10 text-health", border: "border-l-health", description: "We show up consistently and dependably, giving families peace of mind day after day." }
             ].map((value) => (
               <Card key={value.title} className={`border-l-4 ${value.border} hover:shadow-md transition-shadow`}>
@@ -113,7 +124,7 @@ export default function AboutPage() {
       </section>
 
       {/* What We Do */}
-      <section className="py-20 bg-background">
+      <section className="py-20 sm:py-24 bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="font-heading text-3xl sm:text-4xl font-bold text-primary mb-4">
@@ -152,7 +163,7 @@ export default function AboutPage() {
       </section>
 
       {/* Why Work With Us */}
-      <section className="py-20 bg-gradient-hero">
+      <section className="py-20 sm:py-24 bg-gradient-hero">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div>
@@ -173,7 +184,7 @@ export default function AboutPage() {
                   "Single trusted partner for your family's care needs"
                 ].map((item) => (
                   <div key={item} className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                    <CheckCircle className="w-5 h-5 text-health flex-shrink-0 mt-0.5" />
                     <span className="text-sm font-medium">{item}</span>
                   </div>
                 ))}
@@ -181,20 +192,22 @@ export default function AboutPage() {
             </div>
             <div className="grid grid-cols-2 gap-4 mt-4 lg:mt-0">
               <div className="space-y-4">
-                <div className="rounded-2xl overflow-hidden shadow-lg aspect-[3/4] relative">
+                <div className="rounded-3xl overflow-hidden shadow-xl ring-1 ring-black/5 aspect-[3/4] relative">
                   <Image
-                    src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=400&q=85"
-                    alt="Caregiver with patient"
+                    src="/images/about-caregiver.jpg"
+                    alt="Caregiver in scrubs talking with an older woman"
+                    sizes="(min-width: 1024px) 25vw, 50vw"
                     fill
                     className="object-cover"
                   />
                 </div>
               </div>
               <div className="space-y-4 pt-8">
-                <div className="rounded-2xl overflow-hidden shadow-lg aspect-[3/4] relative">
+                <div className="rounded-3xl overflow-hidden shadow-xl ring-1 ring-black/5 aspect-[3/4] relative">
                   <Image
-                    src="https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=400&q=85"
-                    alt="Caregiver holding hands with a client"
+                    src="/images/about-activity.jpg"
+                    alt="Caregiver helping two older women with knitting"
+                    sizes="(min-width: 1024px) 25vw, 50vw"
                     fill
                     className="object-cover"
                   />
@@ -206,7 +219,7 @@ export default function AboutPage() {
       </section>
 
       {/* Locations/Coverage */}
-      <section className="py-20 bg-background">
+      <section className="py-20 sm:py-24 bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="font-heading text-3xl sm:text-4xl font-bold text-primary mb-4">
@@ -217,7 +230,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="bg-card border border-border rounded-xl p-8">
+          <div className="bg-white border border-border rounded-3xl p-8 sm:p-10 shadow-sm">
             <div className="grid sm:grid-cols-3 gap-8 text-center">
               <div>
                 <div className="text-3xl font-bold text-primary mb-2">Virginia</div>
@@ -251,7 +264,7 @@ export default function AboutPage() {
                   "Dinwiddie County",
                   "Goochland County",
                 ].map((county) => (
-                  <span key={county} className="px-4 py-2 rounded-full bg-health/10 text-health text-sm font-medium">
+                  <span key={county} className="px-4 py-2 rounded-full bg-health-light text-health-dark text-sm font-medium">
                     {county}
                   </span>
                 ))}

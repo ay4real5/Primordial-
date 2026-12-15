@@ -20,7 +20,7 @@ export function StickyCTA() {
   return (
     <div
       className={cn(
-        "fixed bottom-6 right-6 z-50 flex items-center gap-2 transition-all duration-300",
+        "fixed bottom-5 right-5 z-50 flex items-center gap-2 transition-all duration-300",
         visible ? "translate-y-0 opacity-100" : "translate-y-16 opacity-0 pointer-events-none"
       )}
     >
@@ -28,7 +28,7 @@ export function StickyCTA() {
         <button
           className={cn(
             "flex items-center gap-2 px-5 py-3 rounded-full text-white font-semibold shadow-lg text-sm",
-            "bg-health hover:bg-health-dark shadow-health/40"
+            "bg-health hover:bg-health-dark shadow-health/40 ring-4 ring-white"
           )}
         >
           <Phone className="w-4 h-4" />
@@ -37,7 +37,7 @@ export function StickyCTA() {
       </a>
       <button
         onClick={() => setDismissed(true)}
-        className="w-8 h-8 rounded-full bg-muted text-muted-foreground flex items-center justify-center hover:bg-muted/80 transition-colors"
+        className="w-8 h-8 rounded-full bg-white text-muted-foreground shadow-md flex items-center justify-center hover:bg-muted transition-colors"
         aria-label="Dismiss"
       >
         <X className="w-4 h-4" />

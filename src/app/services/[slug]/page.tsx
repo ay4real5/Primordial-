@@ -289,7 +289,7 @@ const servicesData: Record<string, {
       "Accessibility accommodations",
       "Emergency protocols in place",
       "Driver background checks",
-      "COVID-safe practices"
+      "Clean, well-kept vehicles"
     ]
   },
   "group-home": {
@@ -362,21 +362,21 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <section className="py-20 bg-gradient-health">
+      <section className="py-16 sm:py-24 bg-brand-deep text-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <Link href="/services" className="inline-flex items-center gap-2 text-health hover:text-health-dark mb-6">
+          <Link href="/services" className="inline-flex items-center gap-2 text-white/75 hover:text-white mb-8 text-sm font-medium">
             <ArrowLeft className="w-4 h-4" />
             Back to Services
           </Link>
           
           <div className="max-w-3xl">
-            <div className="w-16 h-16 rounded-xl bg-white flex items-center justify-center mb-6">
-              <IconComponent className="w-8 h-8 text-health" />
+            <div className="w-16 h-16 rounded-2xl bg-white/10 ring-1 ring-white/15 flex items-center justify-center mb-6">
+              <IconComponent className="w-8 h-8 text-secondary" />
             </div>
-            <h1 className="font-heading text-4xl sm:text-5xl font-bold text-primary mb-4">
+            <h1 className="font-heading text-4xl sm:text-6xl font-bold mb-4">
               {service.title}
             </h1>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg sm:text-xl text-white/80">
               {service.shortDesc}
             </p>
           </div>
@@ -389,13 +389,13 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
           <div className="grid lg:grid-cols-3 gap-8">
             {/* Main Content */}
             <div className="lg:col-span-2 space-y-8">
-              <Card>
-                <CardContent className="p-6">
+              <Card className="rounded-3xl">
+                <CardContent className="p-6 sm:p-8">
                   <h2 className="font-heading text-2xl font-bold text-primary mb-4">
                     What It Includes
                   </h2>
                   <p className="text-muted-foreground mb-6">{service.fullDescription}</p>
-                  <ul className="space-y-3">
+                  <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3">
                     {service.includes.map((item, i) => (
                       <li key={i} className="flex items-start gap-3">
                         <CheckCircle className="w-5 h-5 text-health flex-shrink-0 mt-0.5" />
@@ -406,12 +406,12 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
                 </CardContent>
               </Card>
 
-              <Card>
-                <CardContent className="p-6">
+              <Card className="rounded-3xl">
+                <CardContent className="p-6 sm:p-8">
                   <h2 className="font-heading text-2xl font-bold text-primary mb-4">
                     Who It&apos;s For
                   </h2>
-                  <ul className="space-y-3">
+                  <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3">
                     {service.forWho.map((item, i) => (
                       <li key={i} className="flex items-start gap-3">
                         <CheckCircle className="w-5 h-5 text-health flex-shrink-0 mt-0.5" />
@@ -422,12 +422,12 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
                 </CardContent>
               </Card>
 
-              <Card>
-                <CardContent className="p-6">
+              <Card className="rounded-3xl">
+                <CardContent className="p-6 sm:p-8">
                   <h2 className="font-heading text-2xl font-bold text-primary mb-4">
                     What to Expect
                   </h2>
-                  <ul className="space-y-3">
+                  <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3">
                     {service.whatToExpect.map((item, i) => (
                       <li key={i} className="flex items-start gap-3">
                         <CheckCircle className="w-5 h-5 text-health flex-shrink-0 mt-0.5" />
@@ -438,12 +438,12 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
                 </CardContent>
               </Card>
 
-              <Card>
-                <CardContent className="p-6">
+              <Card className="rounded-3xl">
+                <CardContent className="p-6 sm:p-8">
                   <h2 className="font-heading text-2xl font-bold text-primary mb-4">
                     Safety & Trust
                   </h2>
-                  <ul className="space-y-3">
+                  <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3">
                     {service.safety.map((item, i) => (
                       <li key={i} className="flex items-start gap-3">
                         <CheckCircle className="w-5 h-5 text-health flex-shrink-0 mt-0.5" />
@@ -457,7 +457,7 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
 
             {/* Sidebar */}
             <div className="space-y-6">
-              <Card className="bg-health text-white">
+              <Card className="rounded-3xl bg-health text-white border-0 shadow-xl lg:sticky lg:top-24">
                 <CardHeader>
                   <CardTitle className="font-heading text-xl">Get Started Today</CardTitle>
                 </CardHeader>
@@ -465,23 +465,23 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
                   <p className="text-health-foreground/90">
                     Contact us to learn more about {service.title} and how we can help.
                   </p>
-                  <a href="tel:+15715757174">
-                    <Button variant="secondary" className="w-full">
+                  <a href="tel:+15715757174" className="block">
+                    <Button className="w-full h-12 rounded-full bg-white text-primary hover:bg-health-light">
                       <Phone className="w-5 h-5 mr-2" />
                       Call (571) 575-7174
                     </Button>
                   </a>
-                  <Link href="/contact">
-                    <Button variant="outline" className="w-full border-white/20 text-white hover:bg-white/10">
+                  <Link href="/contact" className="block">
+                    <Button className="w-full h-12 rounded-full bg-transparent ring-1 ring-white/40 text-white hover:bg-white/10">
                       Send a Message
                     </Button>
                   </Link>
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card className="rounded-3xl">
                 <CardHeader>
-                  <CardTitle className="font-heading text-lg">Other Services</CardTitle>
+                  <CardTitle className="font-heading text-lg text-primary">Other Services</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <nav className="flex flex-col gap-2">
@@ -520,13 +520,13 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="tel:+15715757174">
-              <Button size="lg" variant="health">
+              <Button size="lg" variant="health" className="h-12 rounded-full px-7">
                 <Phone className="w-5 h-5 mr-2" />
                 Call for Free Consultation
               </Button>
             </a>
             <Link href="/contact">
-              <Button size="lg" variant="health-outline">
+              <Button size="lg" variant="health-outline" className="h-12 rounded-full px-7 bg-white">
                 Request Information
               </Button>
             </Link>

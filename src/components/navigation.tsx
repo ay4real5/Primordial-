@@ -27,9 +27,9 @@ export function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-black/5 bg-white/90 backdrop-blur-md supports-[backdrop-filter]:bg-white/75">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
+        <div className="flex h-[72px] items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center">
             <Logo size="sm" showWordmark={true} className="hidden sm:flex" />
@@ -43,14 +43,14 @@ export function Navigation() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "px-3 py-2 text-sm font-medium rounded-md transition-colors",
+                  "px-3.5 py-2 text-sm font-medium rounded-full transition-colors",
                   item.href === "/"
                     ? pathname === "/"
-                      ? "bg-health-light text-health"
-                      : "text-muted-foreground hover:text-foreground hover:bg-accent"
+                      ? "bg-health-light text-health-dark"
+                      : "text-foreground/70 hover:text-primary hover:bg-health-light/60"
                     : pathname === item.href || pathname.startsWith(item.href + "/")
-                    ? "bg-health-light text-health"
-                    : "text-muted-foreground hover:text-foreground hover:bg-accent"
+                    ? "bg-health-light text-health-dark"
+                    : "text-foreground/70 hover:text-primary hover:bg-health-light/60"
                 )}
               >
                 {item.label}
@@ -63,16 +63,16 @@ export function Navigation() {
             <a
               href="tel:+15715757174"
               className={cn(
-                "hidden sm:flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors",
-                "bg-health text-white hover:bg-health-dark"
+                "hidden sm:flex items-center gap-2 px-4 h-10 rounded-full text-sm font-semibold transition-colors",
+                "text-primary ring-1 ring-primary/15 hover:bg-health-light"
               )}
             >
               <Phone className="h-4 w-4" />
               (571) 575-7174
             </a>
             <Link href="/contact" className="hidden lg:flex">
-              <Button variant="health" size="sm">
-                Get Consultation
+              <Button variant="health" size="sm" className="h-10 rounded-full px-5 font-semibold">
+                Free Consultation
               </Button>
             </Link>
 
@@ -100,14 +100,14 @@ export function Navigation() {
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className={cn(
-                  "px-3 py-2 text-sm font-medium rounded-md transition-colors",
+                  "px-3.5 py-2 text-sm font-medium rounded-full transition-colors",
                   item.href === "/"
                     ? pathname === "/"
-                      ? "bg-health-light text-health"
-                      : "text-muted-foreground hover:text-foreground hover:bg-accent"
+                      ? "bg-health-light text-health-dark"
+                      : "text-foreground/70 hover:text-primary hover:bg-health-light/60"
                     : pathname === item.href || pathname.startsWith(item.href + "/")
-                    ? "bg-health-light text-health"
-                    : "text-muted-foreground hover:text-foreground hover:bg-accent"
+                    ? "bg-health-light text-health-dark"
+                    : "text-foreground/70 hover:text-primary hover:bg-health-light/60"
                 )}
               >
                 {item.label}
@@ -117,14 +117,14 @@ export function Navigation() {
             {/* Mobile CTAs */}
             <a
               href="tel:+15715757174"
-              className="flex items-center justify-center gap-2 px-4 py-2 mt-2 rounded-md text-sm font-medium bg-health text-white"
+              className="flex items-center justify-center gap-2 px-4 py-3 mt-2 rounded-full text-sm font-semibold bg-health text-white"
             >
               <Phone className="h-4 w-4" />
               Call (571) 575-7174
             </a>
             <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
-              <Button variant="health" className="w-full mt-2">
-                Get Consultation
+              <Button variant="outline" className="w-full mt-2 rounded-full">
+                Free Consultation
               </Button>
             </Link>
           </nav>

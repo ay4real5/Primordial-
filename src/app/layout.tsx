@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     description: "Primordial Health Services provides compassionate, personalized home health care services for your loved ones.",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&h=630&fit=crop&q=85",
+        url: "https://www.primordialhealthservices.health/images/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Primordial Health Services — Compassionate Home Health Care",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Primordial Health Services | Compassionate Home Health Care",
     description: "Primordial Health Services provides compassionate, personalized home health care services for your loved ones.",
-    images: ["https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&h=630&fit=crop&q=85"],
+    images: ["https://www.primordialhealthservices.health/images/og-image.jpg"],
   },
   robots: {
     index: true,

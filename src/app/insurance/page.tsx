@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { PageHero } from "@/components/page-hero";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -63,27 +63,14 @@ export default function InsurancePage() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <section className="relative min-h-[40vh] flex items-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=1920&q=85"
-            alt="Caregiver holding hands with a senior at home"
-            fill
-            className="object-cover object-center"
-            priority
-          />
-          <div className="absolute inset-0 bg-black/55" />
-          <div className="absolute inset-0 bg-gradient-to-r from-health/90 via-health/70 to-health/20" />
-        </div>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-2xl text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.8)]">
-            <h1 className="font-heading text-4xl sm:text-5xl font-bold mb-4">Insurance & Payment</h1>
-            <p className="text-lg text-white/90">
-              Simple ways to pay for in-home care, and honest help understanding your options.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Insurance & payment"
+        title="Simple ways to pay for care"
+        description="Clear pricing, no long-term contracts, and honest help understanding your options."
+        image="/images/insurance-hero.jpg"
+        imageAlt="Smiling older couple at home"
+        imagePosition="70% 35%"
+      />
 
       {/* Who Pays */}
       <section className="py-20 bg-background">
