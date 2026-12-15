@@ -457,7 +457,7 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
 
             {/* Sidebar */}
             <div className="space-y-6">
-              <Card className="rounded-3xl bg-health text-white border-0 shadow-xl lg:sticky lg:top-24">
+              <Card className="rounded-3xl bg-health text-white border-0 shadow-xl lg:sticky lg:top-28">
                 <CardHeader>
                   <CardTitle className="font-heading text-xl">Get Started Today</CardTitle>
                 </CardHeader>

@@ -137,7 +137,7 @@ export default function FounderPage() {
             </article>
 
             {/* Sidebar */}
-            <aside className="space-y-6 lg:sticky lg:top-24 self-start">
+            <aside className="space-y-6 lg:sticky lg:top-28 self-start">
               <div className="rounded-3xl border bg-white p-7 shadow-sm">
                 <div className="flex items-center gap-3">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-health-light text-health">

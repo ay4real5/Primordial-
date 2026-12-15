@@ -192,7 +192,7 @@ export default function CareersPage() {
       <section id="apply" className="py-20 sm:py-28 bg-background scroll-mt-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-[1fr_1.6fr] gap-8 lg:gap-12 items-start">
-            <div className="lg:sticky lg:top-24">
+            <div className="lg:sticky lg:top-28">
               <span className="eyebrow">Apply</span>
               <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold text-primary">Start your application</h2>
               <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
