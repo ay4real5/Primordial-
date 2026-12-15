@@ -27,11 +27,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center gap-3 mb-5">
+            <Link href="/" className="inline-block mb-5" aria-label="Primordial Health Services home">
               <Logo size="lg" showWordmark={false} />
-              <span className="font-heading font-bold text-xl text-white">
-                Primordial Health Services
-              </span>
             </Link>
             <p className="text-white/70 text-sm max-w-sm mb-6 leading-relaxed">
               Compassionate home health care services for your loved ones. Serving families across Northern and Central Virginia.
