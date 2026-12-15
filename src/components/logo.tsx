@@ -12,8 +12,7 @@ export function Logo({
   className,
   showWordmark = true,
 }: LogoProps) {
-  const iconHeight = size === "sm" ? 48 : size === "lg" ? 72 : 60;
-  const iconWidth = iconHeight * (294 / 504);
+  const iconSize = size === "sm" ? 52 : size === "lg" ? 88 : 64;
   const textSize =
     size === "sm" ? "text-base" : size === "lg" ? "text-2xl" : "text-xl";
   const subtextSize =
@@ -22,12 +21,12 @@ export function Logo({
   return (
     <div className={cn("flex items-center gap-2.5", className)}>
       <Image
-        src="/site-logo.png"
+        src="/logo-badge.png"
         alt={showWordmark ? "" : "Primordial Health Services logo"}
-        width={294}
-        height={504}
-        style={{ width: iconWidth, height: iconHeight }}
-        className="shrink-0 rounded-sm object-contain"
+        width={192}
+        height={192}
+        style={{ width: iconSize, height: iconSize }}
+        className="shrink-0 rounded-full object-contain drop-shadow-sm"
       />
 
       {/* Wordmark */}

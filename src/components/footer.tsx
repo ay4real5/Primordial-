@@ -28,9 +28,7 @@ export function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-3 mb-5">
-              <span className="flex h-14 w-12 items-center justify-center rounded-xl bg-white p-1.5">
-                <Logo size="sm" showWordmark={false} />
-              </span>
+              <Logo size="lg" showWordmark={false} />
               <span className="font-heading font-bold text-xl text-white">
                 Primordial Health Services
               </span>
