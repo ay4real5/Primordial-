@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { CareFinder } from "@/components/care-finder";
+import { CountUp } from "@/components/count-up";
 import {
   Heart,
   ArrowRight,
@@ -179,16 +181,16 @@ export default function HomePage() {
                     Call (571) 575-7174
                   </Button>
                 </a>
-                <Link href="/contact" className="w-full sm:w-auto">
+                <a href="#care-finder" className="w-full sm:w-auto">
                   <Button
                     size="lg"
                     variant="outline"
                     className="w-full sm:w-auto h-14 px-7 text-base rounded-full bg-white border-primary/15 text-primary hover:bg-health-light"
                   >
-                    Book a free consultation
+                    Find the right care
                     <ArrowRight className="!size-5" />
                   </Button>
-                </Link>
+                </a>
               </div>
 
               <ul className="mt-10 grid sm:grid-cols-3 gap-4 text-sm">
@@ -230,7 +232,7 @@ export default function HomePage() {
               </div>
 
               {/* Floating cards */}
-              <div className="absolute -bottom-6 left-4 sm:-left-6 flex items-center gap-3 rounded-2xl bg-white p-4 pr-6 shadow-xl ring-1 ring-black/5">
+              <div className="float-soft absolute -bottom-6 left-4 sm:-left-6 flex items-center gap-3 rounded-2xl bg-white p-4 pr-6 shadow-xl ring-1 ring-black/5">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-health text-white">
                   <Heart className="h-5 w-5" />
                 </span>
@@ -239,7 +241,7 @@ export default function HomePage() {
                   <p className="text-xs text-muted-foreground">No obligation, no long-term contract</p>
                 </div>
               </div>
-              <div className="hidden sm:flex absolute top-6 -right-4 lg:-right-6 items-center gap-2 rounded-full bg-white px-4 py-2.5 shadow-lg ring-1 ring-black/5">
+              <div className="float-soft-delay hidden sm:flex absolute top-6 -right-4 lg:-right-6 items-center gap-2 rounded-full bg-white px-4 py-2.5 shadow-lg ring-1 ring-black/5">
                 <CheckCircle className="h-4 w-4 text-health" />
                 <span className="text-sm font-medium text-primary">Care plans built around you</span>
               </div>
@@ -263,7 +265,7 @@ export default function HomePage() {
                 />
               </div>
               <div className="absolute -bottom-6 right-4 sm:right-8 max-w-[16rem] rounded-2xl bg-primary p-5 text-white shadow-xl">
-                <p className="font-heading text-3xl font-bold">13</p>
+                <p className="font-heading text-3xl font-bold"><CountUp to={13} /></p>
                 <p className="text-sm text-white/80">counties served across Northern &amp; Central Virginia</p>
               </div>
             </div>
@@ -294,6 +296,35 @@ export default function HomePage() {
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────────── Care finder ───────────────── */}
+      <section id="care-finder" className="py-20 sm:py-28 bg-brand-deep scroll-mt-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-[1fr_1.6fr] gap-10 lg:gap-14 items-center">
+            <div className="text-white">
+              <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-secondary">
+                Care finder
+              </span>
+              <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold text-balance">
+                Find the right care in under a minute
+              </h2>
+              <p className="mt-5 text-lg text-white/75 leading-relaxed">
+                Answer four quick questions and we&apos;ll suggest the services that fit. No sign-up, no
+                obligation.
+              </p>
+              <ul className="mt-8 space-y-3 text-white/85">
+                {["Personal recommendations", "Check if we serve your county", "Send your answers to us in one tap"].map((t) => (
+                  <li key={t} className="flex items-center gap-3">
+                    <CheckCircle className="h-5 w-5 text-secondary" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <CareFinder />
           </div>
         </div>
       </section>

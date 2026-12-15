@@ -26,9 +26,17 @@ const navItems: NavItem[] = [
 export function Navigation() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const [scrolled, setScrolled] = React.useState(false);
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-black/5 bg-white/90 backdrop-blur-md supports-[backdrop-filter]:bg-white/75">
+    <header className={cn("sticky top-0 z-50 w-full border-b bg-white/90 backdrop-blur-md transition-shadow duration-300 supports-[backdrop-filter]:bg-white/75", scrolled ? "border-black/5 shadow-[0_8px_30px_-12px_rgba(7,61,71,0.25)]" : "border-transparent")}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
           {/* Logo */}

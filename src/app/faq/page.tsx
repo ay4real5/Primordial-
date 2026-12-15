@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
+import { FaqExplorer, type FaqSection } from "@/components/faq-explorer";
 import Link from "next/link";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Phone, ArrowRight } from "lucide-react";
 
@@ -10,14 +11,8 @@ export const metadata: Metadata = {
   description: "Frequently asked questions about our home health care services, care plans, caregiver qualifications, and more.",
 };
 
-interface FaqItem {
-  q: string;
-  a: string;
-  link?: { href: string; label: string };
-}
-
 export default function HealthFAQPage() {
-  const faqs: { category: string; questions: FaqItem[] }[] = [
+  const faqs: FaqSection[] = [
     {
       category: "General Questions",
       questions: [
@@ -158,36 +153,7 @@ export default function HealthFAQPage() {
       {/* FAQ Content */}
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto space-y-12">
-            {faqs.map((section) => (
-              <div key={section.category}>
-                <h2 className="font-heading text-2xl font-bold text-primary mb-6">
-                  {section.category}
-                </h2>
-                <div className="space-y-4">
-                  {section.questions.map((faq, i) => (
-                    <Card key={i}>
-                      <CardHeader className="pb-3">
-                        <CardTitle className="font-heading text-lg">{faq.q}</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-muted-foreground">{faq.a}</p>
-                        {faq.link && (
-                          <Link
-                            href={faq.link.href}
-                            className="inline-flex items-center gap-1 mt-3 text-sm font-medium text-health hover:underline"
-                          >
-                            {faq.link.label}
-                            <ArrowRight className="w-4 h-4" />
-                          </Link>
-                        )}
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+          <FaqExplorer sections={faqs} />
 
           {/* Still Have Questions */}
           <div className="max-w-2xl mx-auto mt-16 text-center">

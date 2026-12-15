@@ -4,6 +4,7 @@ import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { Analytics } from "@/components/analytics";
 import { StickyCTA } from "@/components/sticky-cta";
+import { RevealOnScroll } from "@/components/reveal-on-scroll";
 
 export const metadata: Metadata = {
   title: {
@@ -54,6 +55,7 @@ export default function RootLayout({
         <Footer />
         <Analytics />
         <StickyCTA />
+        <RevealOnScroll />
       </body>
     </html>
   );
