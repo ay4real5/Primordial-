@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const SLIDES = [
   { src: "/images/hero-caregiver.jpg", alt: "Smiling caregiver sitting with an older woman at home", pos: "58% 40%", caption: "Personal care" },
   { src: "/images/companionship.jpg", alt: "Caregiver and an older woman laughing together", pos: "50% 35%", caption: "Companionship" },
-  { src: "/images/caregiver-walker.jpg", alt: "Caregiver helping an older woman with her walker", pos: "55% 45%", caption: "Mobility support" },
+  { src: "/images/caregiver-home.jpg", alt: "Caregiver sitting with an older man at home, both smiling", pos: "40% 30%", caption: "Care at home" },
   { src: "/images/daily-living.jpg", alt: "Caregiver helping older adults with an activity", pos: "50% 40%", caption: "Daily living" },
 ];
 

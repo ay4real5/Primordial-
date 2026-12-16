@@ -38,7 +38,7 @@ export function InstagramButton({ className, label = "Follow us on Instagram" }:
 
 const TILES = [
   { src: "/images/companionship.jpg", alt: "Caregiver and client laughing together" },
-  { src: "/images/caregiver-walker.jpg", alt: "Caregiver helping with a walker" },
+  { src: "/images/caregiver-home.jpg", alt: "Caregiver with a client at home" },
   { src: "/images/daily-living.jpg", alt: "Caregiver helping at the table" },
   { src: "/images/about-activity.jpg", alt: "Knitting activity" },
   { src: "/images/hero-caregiver.jpg", alt: "Caregiver smiling with a client" },

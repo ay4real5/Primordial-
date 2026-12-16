@@ -252,11 +252,11 @@ export default function HomePage() {
             <div className="relative order-2 lg:order-1">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl ring-1 ring-black/5">
                 <Image
-                  src="/images/caregiver-walker.jpg"
-                  alt="Caregiver helping an older woman with her walker at home"
+                  src="/images/caregiver-home.jpg"
+                  alt="Caregiver sitting with an older man at home, both smiling"
                   fill
                   sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-cover"
+                  className="object-cover object-[50%_30%]"
                 />
               </div>
               <div className="absolute -bottom-6 right-4 sm:right-8 max-w-[16rem] rounded-2xl bg-primary p-5 text-white shadow-xl">
