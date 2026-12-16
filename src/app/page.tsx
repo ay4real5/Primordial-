@@ -6,6 +6,7 @@ import { CareFinder } from "@/components/care-finder";
 import { CountUp } from "@/components/count-up";
 import { HeroSlideshow } from "@/components/hero-slideshow";
 import { DayOfCare } from "@/components/day-of-care";
+import { InstagramSection } from "@/components/instagram";
 import {
   Heart,
   ArrowRight,
@@ -478,6 +479,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ───────────────── Instagram ───────────────── */}
+      <InstagramSection />
 
       {/* ───────────────── FAQ ───────────────── */}
       <section className="py-20 sm:py-28 bg-background">

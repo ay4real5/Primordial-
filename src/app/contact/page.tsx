@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
 import { ContactForm } from "@/components/contact-form";
+import { INSTAGRAM_URL, InstagramIcon } from "@/components/instagram";
 import { Phone, Mail, MapPin, Clock, Heart } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default function ContactPage() {
       {/* Contact */}
       <section className="py-16 sm:py-24 bg-gradient-hero">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-[1fr_1.6fr] gap-8 lg:gap-12 items-start">
+          <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[1fr_1.6fr] gap-8 lg:gap-12 items-start">
             {/* Details */}
             <div className="space-y-6">
               <div className="rounded-3xl bg-brand-deep p-8 text-white shadow-xl">
@@ -49,6 +50,15 @@ export default function ContactPage() {
                     body: (
                       <a href="mailto:info@primordialhealthservices.health" className="break-all text-health hover:underline">
                         info@primordialhealthservices.health
+                      </a>
+                    ),
+                  },
+                  {
+                    icon: InstagramIcon,
+                    title: "Instagram",
+                    body: (
+                      <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="break-all text-health hover:underline">
+                        @primordialhealthservices
                       </a>
                     ),
                   },

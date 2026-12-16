@@ -65,6 +65,17 @@ export function CareFinder() {
   const [county, setCounty] = React.useState<string | null>(null);
 
   const done = step === STEPS.length;
+  const boxRef = React.useRef<HTMLDivElement>(null);
+  const first = React.useRef(true);
+
+  // On small screens, keep the current question in view after each answer
+  React.useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    const el = boxRef.current;
+    if (el && el.getBoundingClientRect().top < 80) {
+      window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - 96, behavior: "smooth" });
+    }
+  }, [step]);
   const canNext = (step === 0 && who) || (step === 1 && needs.length > 0) || (step === 2 && often) || (step === 3 && county);
 
   function toggleNeed(id: string) {
@@ -97,7 +108,7 @@ export function CareFinder() {
     );
 
   return (
-    <div data-no-reveal className="rounded-[2rem] bg-white p-6 sm:p-10 shadow-xl ring-1 ring-black/5">
+    <div ref={boxRef} data-no-reveal className="rounded-[2rem] bg-white p-5 sm:p-10 shadow-xl ring-1 ring-black/5">
       {/* Progress */}
       <div className="flex items-center gap-2" aria-hidden>
         {STEPS.map((_, i) => (

@@ -220,3 +220,6 @@ body {
 .rv.rv-in.tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 
 @keyframes grow { from { width: 0%; } to { width: 100%; } }
+
+/* Phone menu open: hide the floating help button so it never covers menu buttons */
+body[data-menu-open] .help-assistant { display: none; }

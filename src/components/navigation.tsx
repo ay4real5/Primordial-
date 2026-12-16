@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Menu, X, Phone } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { TextSizeToggle } from "@/components/text-size-toggle";
+import { INSTAGRAM_URL, InstagramIcon } from "@/components/instagram";
 
 interface NavItem {
   label: string;
@@ -28,6 +29,11 @@ export function Navigation() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
+
+  // Hide the floating help button while the phone menu is open
+  React.useEffect(() => {
+    document.body.toggleAttribute("data-menu-open", mobileMenuOpen);
+  }, [mobileMenuOpen]);
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -129,6 +135,15 @@ export function Navigation() {
               <span className="text-sm font-medium text-muted-foreground">Text size</span>
               <TextSizeToggle />
             </div>
+
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-foreground/70 hover:text-primary"
+            >
+              <InstagramIcon className="h-4 w-4" /> Follow us on Instagram
+            </a>
 
             {/* Mobile CTAs */}
             <a

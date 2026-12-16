@@ -20,9 +20,37 @@ export function ServicesExplorer() {
   const Icon = svc.icon;
 
   return (
-    <div data-no-reveal className="grid lg:grid-cols-[340px_1fr] gap-6 lg:gap-8 items-start">
-      {/* List */}
-      <nav aria-label="Services" className="space-y-6 lg:sticky lg:top-28">
+    <div data-no-reveal className="grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-6 lg:gap-8 items-start">
+      {/* Phones and tablets: swipeable row of services */}
+      <div className="lg:hidden min-w-0 -mx-4 sm:-mx-6">
+        <div role="tablist" aria-label="Services" className="flex snap-x gap-2 overflow-x-auto px-4 sm:px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {GROUPS.flatMap((g) => g.ids).map((id) => {
+            const s = servicesData[id];
+            const SIcon = s.icon;
+            const on = id === active;
+            return (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                onClick={(e) => { setActive(id); e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); }}
+                className={cn(
+                  "flex flex-shrink-0 snap-center items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold transition-colors",
+                  on ? "bg-primary text-white shadow-md" : "bg-white text-primary ring-1 ring-black/10"
+                )}
+              >
+                <SIcon className={cn("h-4 w-4", on ? "text-secondary" : "text-health")} />
+                {s.title}
+              </button>
+            );
+          })}
+        </div>
+        <p className="px-4 sm:px-6 text-xs text-muted-foreground">Swipe to see all services →</p>
+      </div>
+
+      {/* Desktop list */}
+      <nav aria-label="Services" className="hidden lg:block space-y-6 lg:sticky lg:top-28">
         {GROUPS.map((g) => (
           <div key={g.label}>
             <div className="mb-2 flex items-center justify-between px-1">
@@ -64,18 +92,18 @@ export function ServicesExplorer() {
 
       {/* Detail */}
       <div key={active} className="animate-fade-in overflow-hidden rounded-[2rem] bg-white shadow-xl ring-1 ring-black/5">
-        <div className="bg-brand-deep p-8 sm:p-10 text-white">
+        <div className="bg-brand-deep p-6 sm:p-10 text-white">
           <div className="flex items-center gap-4">
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15">
               <Icon className="h-7 w-7 text-secondary" />
             </span>
             {group && <span className="text-sm font-medium text-white/70">{group.label}</span>}
           </div>
-          <h2 className="mt-5 font-heading text-3xl sm:text-4xl font-bold">{svc.title}</h2>
-          <p className="mt-3 max-w-2xl text-lg text-white/80 leading-relaxed">{svc.fullDescription}</p>
+          <h2 className="mt-5 font-heading text-2xl sm:text-4xl font-bold">{svc.title}</h2>
+          <p className="mt-3 max-w-2xl text-base sm:text-lg text-white/80 leading-relaxed">{svc.fullDescription}</p>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-8 p-8 sm:p-10">
+        <div className="grid sm:grid-cols-2 gap-8 p-6 sm:p-10">
           <div>
             <h3 className="font-heading text-lg font-semibold text-primary">What&apos;s included</h3>
             <ul className="mt-4 space-y-2.5">
@@ -100,7 +128,7 @@ export function ServicesExplorer() {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3 border-t px-8 py-6 sm:px-10">
+        <div className="flex flex-col sm:flex-row gap-3 border-t px-6 py-6 sm:px-10">
           <Link
             href={`/services/${active}`}
             className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-health px-6 font-semibold text-white hover:bg-health-dark"

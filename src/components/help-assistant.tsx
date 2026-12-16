@@ -45,6 +45,11 @@ const TOPICS: { q: string; keys: string[]; a: Msg }[] = [
     a: { from: "bot", text: "Yes. Every caregiver passes a background check and reference checks, and receives ongoing training and supervision.", links: [{ href: "/faq", label: "More about our caregivers" }] },
   },
   {
+    q: "Are you on Instagram?",
+    keys: ["instagram", "insta", "social media", "follow"],
+    a: { from: "bot", text: "Yes! Follow us at @primordialhealthservices for care tips, team news and updates.", links: [{ href: "https://www.instagram.com/primordialhealthservices/", label: "Open Instagram" }] },
+  },
+  {
     q: "I'd like to work for you",
     keys: ["job", "work", "career", "hire", "hiring", "apply", "position", "cna", "pca"],
     a: { from: "bot", text: "Wonderful! We hire caregivers, PCAs, CNAs and nurses across Virginia.", links: [{ href: "/careers#apply", label: "Apply on our Careers page" }] },
@@ -60,6 +65,12 @@ export function HelpAssistant() {
   const [typing, setTyping] = React.useState(false);
   const [nudge, setNudge] = React.useState(false);
   const endRef = React.useRef<HTMLDivElement>(null);
+  const panelRef = React.useRef<HTMLDivElement>(null);
+
+  // Closed panel: not reachable by keyboard or screen readers
+  React.useEffect(() => {
+    panelRef.current?.toggleAttribute("inert", !open);
+  }, [open]);
 
   React.useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -107,12 +118,13 @@ export function HelpAssistant() {
   }
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3">
+    <div className="help-assistant fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3">
       {/* Panel */}
       <div
         role="dialog"
         aria-label="Help assistant"
         aria-hidden={!open}
+        ref={panelRef}
         className={cn(
           "w-[min(92vw,380px)] origin-bottom-right overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-black/10 transition-all duration-300",
           open ? "scale-100 opacity-100" : "pointer-events-none scale-90 opacity-0 h-0"
@@ -131,7 +143,7 @@ export function HelpAssistant() {
           </button>
         </div>
 
-        <div className="max-h-[min(55vh,420px)] space-y-3 overflow-y-auto bg-background px-4 py-4">
+        <div className="max-h-[min(48svh,420px)] space-y-3 overflow-y-auto bg-background px-4 py-4">
           {msgs.map((m, i) => (
             <div key={i} className={cn("flex animate-fade-in", m.from === "me" ? "justify-end" : "justify-start")}>
               <div
@@ -143,24 +155,30 @@ export function HelpAssistant() {
                 {m.text}
                 {m.links && (
                   <div className="mt-2 flex flex-wrap gap-2">
-                    {m.links.map((l) => (
-                      <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-full bg-health-light px-3 py-1 text-xs font-semibold text-health-dark hover:bg-health hover:text-white">
-                        {l.label} →
-                      </Link>
-                    ))}
+                    {m.links.map((l) =>
+                      l.href.startsWith("http") ? (
+                        <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="rounded-full bg-health-light px-3 py-2 text-xs font-semibold text-health-dark hover:bg-health hover:text-white">
+                          {l.label} ↗
+                        </a>
+                      ) : (
+                        <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-full bg-health-light px-3 py-2 text-xs font-semibold text-health-dark hover:bg-health hover:text-white">
+                          {l.label} →
+                        </Link>
+                      )
+                    )}
                   </div>
                 )}
                 {m.counties && (
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {COUNTIES.map((c) => (
-                      <button key={c} type="button" onClick={() => reply(c, countyAnswer(c))} className="rounded-full bg-health-light px-2.5 py-1 text-xs font-medium text-health-dark hover:bg-health hover:text-white">
+                      <button key={c} type="button" onClick={() => reply(c, countyAnswer(c))} className="rounded-full bg-health-light px-3 py-2 text-xs font-medium text-health-dark hover:bg-health hover:text-white">
                         {c}
                       </button>
                     ))}
                     <button
                       type="button"
                       onClick={() => reply("Somewhere else", { from: "bot", text: "Give us a quick call and we'll tell you right away whether we can reach you." })}
-                      className="rounded-full px-2.5 py-1 text-xs font-medium text-muted-foreground ring-1 ring-black/10 hover:bg-muted"
+                      className="rounded-full px-3 py-2 text-xs font-medium text-muted-foreground ring-1 ring-black/10 hover:bg-muted"
                     >
                       Somewhere else
                     </button>
@@ -184,7 +202,7 @@ export function HelpAssistant() {
         <div className="border-t bg-white px-4 pt-3">
           <div className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none]">
             {TOPICS.map((t) => (
-              <button key={t.q} type="button" onClick={() => reply(t.q, t.a)} className="flex-shrink-0 rounded-full bg-muted px-3 py-1.5 text-xs font-medium text-primary hover:bg-health-light">
+              <button key={t.q} type="button" onClick={() => reply(t.q, t.a)} className="flex-shrink-0 rounded-full bg-muted px-3.5 py-2 text-xs font-medium text-primary hover:bg-health-light">
                 {t.q}
               </button>
             ))}
@@ -219,9 +237,9 @@ export function HelpAssistant() {
           onClick={() => { setOpen((o) => !o); setNudge(false); }}
           aria-label={open ? "Close help" : "Open help"}
           aria-expanded={open}
-          className="relative flex h-14 w-14 items-center justify-center rounded-full bg-health text-white shadow-xl shadow-health/30 ring-4 ring-white transition-transform hover:scale-105"
+          className="relative flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-health text-white shadow-xl shadow-health/30 ring-[3px] sm:ring-4 ring-white transition-transform hover:scale-105"
         >
-          {!open && <span className="absolute inset-0 animate-ping rounded-full bg-health/40 [animation-duration:2.5s]" />}
+          {!open && <span className="absolute inset-0 hidden sm:block animate-ping rounded-full bg-health/40 [animation-duration:2.5s]" />}
           {open ? <X className="relative h-6 w-6" /> : <MessageCircle className="relative h-6 w-6" />}
         </button>
       </div>

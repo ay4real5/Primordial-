@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { Logo } from "@/components/logo";
+import { INSTAGRAM_URL, InstagramIcon } from "@/components/instagram";
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -46,12 +47,12 @@ export function Footer() {
           {/* Quick Links */}
           <div>
             <h3 className="font-heading font-semibold mb-4 text-white">Quick Links</h3>
-            <nav className="flex flex-col gap-2">
+            <nav className="flex flex-col">
               {quickLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-sm text-white/70 hover:text-white transition-colors"
+                  className="py-1.5 text-sm text-white/70 hover:text-white transition-colors"
                 >
                   {link.label}
                 </Link>
@@ -70,6 +71,15 @@ export function Footer() {
                 <Mail className="h-4 w-4" />
                 info@primordialhealthservices.health
               </a>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors"
+              >
+                <InstagramIcon className="h-4 w-4" />
+                @primordialhealthservices
+              </a>
               <div className="flex items-start gap-2 text-sm text-white/70">
                 <MapPin className="h-4 w-4 mt-0.5 flex-shrink-0" />
                 <span>Northern &amp; Central Virginia, United States</span>
@@ -83,7 +93,7 @@ export function Footer() {
           <p className="text-sm text-white/70">
             © {currentYear} Primordial Health Services. All rights reserved.
           </p>
-          <div className="flex gap-6">
+          <div className="flex gap-6 [&>a]:py-2">
             <Link href="/privacy" className="text-sm text-white/70 hover:text-white transition-colors">
               Privacy Policy
             </Link>
