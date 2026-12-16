@@ -110,7 +110,7 @@ export default function CareersPage() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {perks.map((p) => (
-              <div key={p.title} className="rounded-3xl border bg-white p-7 shadow-sm transition-shadow hover:shadow-md">
+              <div key={p.title} data-tilt className="rounded-3xl border bg-white p-7 shadow-sm transition-shadow hover:shadow-md">
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-health-light text-health">
                   <p.icon className="h-6 w-6" />
                 </span>
@@ -151,7 +151,7 @@ export default function CareersPage() {
 
             <div className="grid sm:grid-cols-2 gap-5 content-start">
               {roles.map((r) => (
-                <div key={r.title} className="flex flex-col rounded-3xl bg-white p-7 shadow-sm ring-1 ring-black/5">
+                <div key={r.title} data-tilt className="flex flex-col rounded-3xl bg-white p-7 shadow-sm ring-1 ring-black/5">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-health text-white">
                     <r.icon className="h-6 w-6" />
                   </span>

@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone } from "lucide-react";
 import { Logo } from "@/components/logo";
+import { TextSizeToggle } from "@/components/text-size-toggle";
 
 interface NavItem {
   label: string;
@@ -69,6 +70,7 @@ export function Navigation() {
 
           {/* Right Side Actions */}
           <div className="flex items-center gap-2">
+            <TextSizeToggle className="hidden xl:flex" />
             <a
               href="tel:+15715757174"
               className={cn(
@@ -122,6 +124,11 @@ export function Navigation() {
                 {item.label}
               </Link>
             ))}
+
+            <div className="mt-2 flex items-center justify-between rounded-xl bg-muted/60 px-3 py-2">
+              <span className="text-sm font-medium text-muted-foreground">Text size</span>
+              <TextSizeToggle />
+            </div>
 
             {/* Mobile CTAs */}
             <a

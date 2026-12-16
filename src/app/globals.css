@@ -196,3 +196,27 @@ body {
   .float-soft { animation: float-soft 6s ease-in-out infinite; }
   .float-soft-delay { animation: float-soft 6s ease-in-out 1.5s infinite; }
 }
+
+/* 3D tilt + spotlight (TiltCards) */
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s, opacity 0.7s ease var(--rv-delay, 0ms);
+  transform-style: preserve-3d;
+  position: relative;
+}
+.tilt.tilt-on { transition: transform 0.08s linear, box-shadow 0.3s, opacity 0.7s ease; }
+.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--secondary) / 0.16), transparent 45%);
+}
+.tilt.tilt-on::after { opacity: 1; }
+/* Cards revealed on scroll keep their tilt transform once visible */
+.rv.rv-in.tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+
+@keyframes grow { from { width: 0%; } to { width: 100%; } }

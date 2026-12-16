@@ -3,7 +3,8 @@ import "./globals.css";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { Analytics } from "@/components/analytics";
-import { StickyCTA } from "@/components/sticky-cta";
+import { HelpAssistant } from "@/components/help-assistant";
+import { TiltCards } from "@/components/tilt-cards";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
 
 export const metadata: Metadata = {
@@ -54,7 +55,8 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <Analytics />
-        <StickyCTA />
+        <HelpAssistant />
+        <TiltCards />
         <RevealOnScroll />
       </body>
     </html>

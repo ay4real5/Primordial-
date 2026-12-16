@@ -4,6 +4,8 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { CareFinder } from "@/components/care-finder";
 import { CountUp } from "@/components/count-up";
+import { HeroSlideshow } from "@/components/hero-slideshow";
+import { DayOfCare } from "@/components/day-of-care";
 import {
   Heart,
   ArrowRight,
@@ -220,15 +222,7 @@ export default function HomePage() {
                 className="absolute -bottom-8 -left-8 h-48 w-48 rounded-full bg-health/15 blur-2xl"
               />
               <div className="relative aspect-[4/3] lg:aspect-square overflow-hidden rounded-[2rem] shadow-2xl shadow-primary/20 ring-1 ring-black/5">
-                <Image
-                  src="/images/hero-caregiver.jpg"
-                  alt="Smiling caregiver sitting with an older woman at home"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-cover"
-                  style={{ objectPosition: "58% 40%" }}
-                />
+                <HeroSlideshow />
               </div>
 
               {/* Floating cards */}
@@ -283,6 +277,7 @@ export default function HomePage() {
                 {whoWeHelp.map((item) => (
                   <div
                     key={item.title}
+                    data-tilt
                     className="flex items-start gap-4 rounded-2xl border bg-white p-5 transition-shadow hover:shadow-md"
                   >
                     <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-health-light text-health">
@@ -352,7 +347,8 @@ export default function HomePage() {
               <Link
                 key={service.title}
                 href={service.href}
-                className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition-all hover:-translate-y-1 hover:shadow-xl"
+                data-tilt
+                className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-xl"
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
@@ -414,6 +410,20 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ───────────────── A day of care ───────────────── */}
+      <section className="py-20 sm:py-28 bg-gradient-hero">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <span className="eyebrow">A day of care</span>
+            <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold text-primary text-balance">
+              What a day with us can look like
+            </h2>
+            <p className="mt-5 text-lg text-muted-foreground">Tap a time of day to see how our caregivers help.</p>
+          </div>
+          <DayOfCare />
         </div>
       </section>
 

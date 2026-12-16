@@ -1,113 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
+import { ServicesExplorer } from "@/components/services-explorer";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { 
-  Heart,
-  HandHeart,
-  Utensils,
-  Home,
-  Car,
-  Stethoscope,
-  Package,
-  Building2,
-  ArrowRight,
-  Phone,
-  ChevronRight
-} from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Our Services",
   description: "Comprehensive home health care services including bundled packages for daily living support, health management, companionship, and specialized care.",
 };
-
-// Bundled services - In-Home Daily Support
-const inHomeServices = [
-  {
-    id: "personal-care",
-    icon: Heart,
-    title: "Personal Care",
-    description: "Bathing, dressing, grooming, and mobility assistance with dignity and respect.",
-  },
-  {
-    id: "household-support",
-    icon: Home,
-    title: "Household Support",
-    description: "Light housekeeping, laundry, bed making, and organization to maintain a safe home.",
-  },
-  {
-    id: "meal-preparation",
-    icon: Utensils,
-    title: "Meal Preparation",
-    description: "Nutritious meal planning, cooking, and special diet accommodation.",
-  },
-];
-
-// Standalone service - Companionship
-const companionshipService = {
-  id: "companionship",
-  icon: HandHeart,
-  title: "Companionship",
-  description: "Meaningful social interaction, activities, and emotional support to combat loneliness and improve quality of life.",
-  features: [
-    "Friendly conversation",
-    "Games and hobbies",
-    "Reading and outings",
-    "Social activities",
-    "Emotional support",
-    "Technology help",
-  ],
-};
-
-// Bundled services - Health Support
-const healthServices = [
-  {
-    id: "health-monitoring",
-    icon: Stethoscope,
-    title: "Health Monitoring",
-    description: "Vital signs tracking, exercise assistance, and care coordination with healthcare providers.",
-  },
-  {
-    id: "medication-management",
-    icon: Package,
-    title: "Medication Management",
-    description: "Reminders, tracking, and prescription coordination to ensure medication adherence.",
-  },
-];
-
-// Standalone services
-const standaloneServices = [
-  {
-    id: "transportation",
-    icon: Car,
-    title: "Transportation",
-    description: "Safe, reliable rides for appointments, errands, and social activities with door-to-door service.",
-    features: [
-      "Doctor appointments",
-      "Pharmacy visits",
-      "Grocery shopping",
-      "Social events",
-      "Door-to-door service",
-      "Wait-and-return",
-    ],
-  },
-  {
-    id: "group-home",
-    icon: Building2,
-    title: "Group Home Care",
-    description: "24/7 residential care in a comfortable group home setting with community living.",
-    features: [
-      "Private & shared rooms",
-      "24/7 supervision",
-      "Community dining",
-      "Social activities",
-      "Medication management",
-      "All-inclusive care",
-    ],
-  },
-];
 
 export default function HealthServicesPage() {
   return (
@@ -122,192 +23,16 @@ export default function HealthServicesPage() {
         imagePosition="65% 35%"
       />
 
-      {/* Services Accordion */}
-      <section className="py-12 md:py-20 bg-background">
+      {/* Services explorer */}
+      <section className="py-16 sm:py-24 bg-gradient-hero">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto">
-            
-            {/* In-Home Daily Support - Bundled */}
-            <div className="mb-8">
-              <div className="mb-4">
-                <span className="eyebrow">Bundled Services</span>
-                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-primary mt-1">In-Home Daily Support</h2>
-                <p className="text-muted-foreground mt-2">
-                  These three services work seamlessly together for comprehensive in-home care
-                </p>
-              </div>
-              
-              <Accordion type="single" collapsible className="w-full">
-                <AccordionItem value="inhome" className="border rounded-2xl overflow-hidden bg-white shadow-sm">
-                  <AccordionTrigger className="px-6 py-4 hover:no-underline hover:bg-muted/50 [&[data-state=open]]:bg-muted/50">
-                    <div className="flex items-center gap-4 text-left">
-                      <div className="w-12 h-12 rounded-xl bg-health-light flex items-center justify-center">
-                        <Home className="w-6 h-6 text-health" />
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-semibold">Daily Living Support Package</h3>
-                        <p className="text-sm text-muted-foreground font-normal">Personal Care + Household + Meal Prep</p>
-                      </div>
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent className="px-6 pb-6">
-                    <div className="grid md:grid-cols-3 gap-4 pt-4">
-                      {inHomeServices.map((service) => (
-                        <Link key={service.id} href={`/services/${service.id}`}>
-                          <Card className="h-full rounded-2xl hover:border-health hover:shadow-md transition-all cursor-pointer group">
-                            <CardContent className="p-4">
-                              <div className="w-10 h-10 rounded-xl bg-health-light flex items-center justify-center mb-3 group-hover:bg-health/20">
-                                <service.icon className="w-5 h-5 text-health" />
-                              </div>
-                              <h4 className="font-semibold mb-2">{service.title}</h4>
-                              <p className="text-sm text-muted-foreground">{service.description}</p>
-                              <div className="flex items-center gap-1 mt-3 text-sm text-health font-medium">
-                                Learn more <ChevronRight className="w-4 h-4" />
-                              </div>
-                            </CardContent>
-                          </Card>
-                        </Link>
-                      ))}
-                    </div>
-                    <div className="mt-6 p-4 bg-health-light rounded-xl text-health-dark">
-                      <p className="text-sm text-center">
-                        <span className="font-medium">Bundle & Save:</span> Get all three services together for comprehensive daily support
-                      </p>
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            </div>
-
-            {/* Companionship - Standalone */}
-            <div className="mb-8">
-              <div className="mb-4">
-                <span className="eyebrow">Standalone Service</span>
-              </div>
-              
-              <Link href={`/services/${companionshipService.id}`}>
-                <Card className="overflow-hidden rounded-2xl hover:border-health hover:shadow-md transition-all cursor-pointer group">
-                  <CardContent className="p-0">
-                    <div className="p-6">
-                      <div className="flex items-start gap-4">
-                        <div className="w-14 h-14 rounded-xl bg-health-light flex items-center justify-center flex-shrink-0 group-hover:bg-health/20">
-                          <companionshipService.icon className="w-7 h-7 text-health" />
-                        </div>
-                        <div className="flex-1">
-                          <div className="flex items-center justify-between">
-                            <h3 className="text-xl font-semibold">{companionshipService.title}</h3>
-                            <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-health transition-colors" />
-                          </div>
-                          <p className="text-muted-foreground mt-2">{companionshipService.description}</p>
-                          
-                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-4">
-                            {companionshipService.features.map((feature, idx) => (
-                              <span key={idx} className="text-sm text-muted-foreground flex items-center gap-1">
-                                <span className="w-1 h-1 rounded-full bg-health"></span>
-                                {feature}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </Link>
-            </div>
-
-            {/* Health Support - Bundled */}
-            <div className="mb-8">
-              <div className="mb-4">
-                <span className="eyebrow">Bundled Services</span>
-                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-primary mt-1">Health & Wellness Support</h2>
-                <p className="text-muted-foreground mt-2">
-                  Medical support services that work together for better health outcomes
-                </p>
-              </div>
-              
-              <Accordion type="single" collapsible className="w-full">
-                <AccordionItem value="health" className="border rounded-2xl overflow-hidden bg-white shadow-sm">
-                  <AccordionTrigger className="px-6 py-4 hover:no-underline hover:bg-muted/50 [&[data-state=open]]:bg-muted/50">
-                    <div className="flex items-center gap-4 text-left">
-                      <div className="w-12 h-12 rounded-xl bg-health-light flex items-center justify-center">
-                        <Stethoscope className="w-6 h-6 text-health" />
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-semibold">Health Management Package</h3>
-                        <p className="text-sm text-muted-foreground font-normal">Health Monitoring + Medication Management</p>
-                      </div>
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent className="px-6 pb-6">
-                    <div className="grid md:grid-cols-2 gap-4 pt-4">
-                      {healthServices.map((service) => (
-                        <Link key={service.id} href={`/services/${service.id}`}>
-                          <Card className="h-full rounded-2xl hover:border-health hover:shadow-md transition-all cursor-pointer group">
-                            <CardContent className="p-4">
-                              <div className="w-10 h-10 rounded-xl bg-health-light flex items-center justify-center mb-3 group-hover:bg-health/20">
-                                <service.icon className="w-5 h-5 text-health" />
-                              </div>
-                              <h4 className="font-semibold mb-2">{service.title}</h4>
-                              <p className="text-sm text-muted-foreground">{service.description}</p>
-                              <div className="flex items-center gap-1 mt-3 text-sm text-health font-medium">
-                                Learn more <ChevronRight className="w-4 h-4" />
-                              </div>
-                            </CardContent>
-                          </Card>
-                        </Link>
-                      ))}
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            </div>
-
-            {/* Standalone Services Row */}
-            <div className="mb-8">
-              <div className="mb-4">
-                <span className="eyebrow">Standalone Services</span>
-                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-primary mt-1">Specialized Care</h2>
-                <p className="text-muted-foreground mt-2">
-                  Individual services that can be added to any care plan
-                </p>
-              </div>
-              
-              <div className="grid md:grid-cols-2 gap-4">
-                {standaloneServices.map((service) => (
-                  <Link key={service.id} href={`/services/${service.id}`}>
-                    <Card className="h-full rounded-2xl hover:border-health hover:shadow-md transition-all cursor-pointer group">
-                      <CardContent className="p-6">
-                        <div className="flex items-start gap-4">
-                          <div className="w-12 h-12 rounded-xl bg-health-light flex items-center justify-center flex-shrink-0 group-hover:bg-health/20">
-                            <service.icon className="w-6 h-6 text-health" />
-                          </div>
-                          <div className="flex-1">
-                            <div className="flex items-center justify-between">
-                              <h3 className="text-lg font-semibold">{service.title}</h3>
-                              <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-health transition-colors" />
-                            </div>
-                            <p className="text-sm text-muted-foreground mt-2">{service.description}</p>
-                            
-                            <div className="flex flex-wrap gap-2 mt-3">
-                              {service.features.slice(0, 3).map((feature, idx) => (
-                                <span key={idx} className="text-xs bg-muted px-2 py-1 rounded">
-                                  {feature}
-                                </span>
-                              ))}
-                              {service.features.length > 3 && (
-                                <span className="text-xs text-muted-foreground">+{service.features.length - 3} more</span>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </Link>
-                ))}
-              </div>
-            </div>
+          <div className="max-w-2xl mb-10">
+            <span className="eyebrow">Explore</span>
+            <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold text-primary text-balance">
+              Pick a service to see what&apos;s included
+            </h2>
           </div>
+          <ServicesExplorer />
         </div>
       </section>
 
